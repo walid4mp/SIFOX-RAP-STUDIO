@@ -1,0 +1,1 @@
+-keep class com.sifox.rapstudio.audio.Native { *; }

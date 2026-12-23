@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#09080A</color>
+    <style name="Theme.Sifox" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="android:colorPrimary">#E5142E</item>
+        <item name="android:colorAccent">#E5142E</item>
+    </style>
+</resources>
