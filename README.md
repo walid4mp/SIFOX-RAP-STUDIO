@@ -61,6 +61,7 @@ keyPassword=...
 ```bash
 ./gradlew engineTest          # قياسات محرك C++: النغمة، الضجيج، التأخير، LUFS...
 ./gradlew testDebugUnitTest   # التطبيق كاملاً فوق المحرك الحقيقي مع ميكروفون محاكى
+./gradlew connectedDebugAndroidTest   # على هاتف أو محاكٍ موصول: تسجيل وتشغيل وتصدير واستيراد
 ```
 
 ## البنية
