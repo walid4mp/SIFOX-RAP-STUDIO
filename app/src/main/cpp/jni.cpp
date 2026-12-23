@@ -123,6 +123,7 @@ FN(jfloat, detectBpm)(A, jstring p, jlong off, jlong len) { auto f = AudioFile::
 FN(jlong, alignToGrid)(A, jstring p, jlong off, jlong len, jlong start, jfloat bpm) { auto f = AudioFile::open(str(e, p)); return f ? alignToGrid(*f, off, len, start, bpm) : 0; }
 FN(jboolean, timeStretch)(A, jstring p, jlong off, jlong len, jdouble speed, jstring out) { auto f = AudioFile::open(str(e, p)); return f && timeStretch(*f, off, len, speed, str(e, out)); }
 FN(jboolean, convertPcm)(A, jstring raw, jint rate, jint ch, jboolean flt, jstring out) { return convertPcm(str(e, raw), rate, ch, flt, str(e, out)); }
+FN(void, prepareKit)(NOENV, jint kit) { for (int i = 0; i < kPads; i++) drumSample(kit, i); }
 FN(jboolean, renderDrumFile)(A, jint kit, jint pad, jstring out) { auto s = drumSample(kit, pad); WavWriter w; return w.open(str(e, out), 1, 32) && w.write(s->data(), int(s->size())) && w.close(); }
 // returns [lufs, peak, low, mid, high] or null on failure/cancel; path null = measure only
 FN(jfloatArray, renderMix)(A, jlong h, jlong from, jlong to, jstring path, jint fmt, jint kbps, jstring title, jstring artist) {

@@ -106,12 +106,12 @@ class StudioViewModel(private val app: Application) : AndroidViewModel(app) {
             kit = s.kit, bassInst = s.bassInst, leadInst = s.leadInst, patterns = List(Project.PATTERNS) { i -> s.beats.getOrNull(i)?.pattern(9) ?: Pattern() }, arrangement = listOf(0, 0, 1, 1))
         p = Edits.addTrack(p, vocalName)
         viewModelScope.launch {
-            try { withContext(Dispatchers.IO) { store.save(p) } } catch (_: IOException) { message = Message(R.string.err_save); return@launch }
+            try { withContext(Dispatchers.IO) { store.save(p); Native.prepareKit(p.kit) } } catch (_: IOException) { message = Message(R.string.err_save); return@launch }
             enter(p)
         }
     }
     fun openProject(id: String) = viewModelScope.launch {
-        val p = withContext(Dispatchers.IO) { runCatching { store.open(id) }.getOrNull() }
+        val p = withContext(Dispatchers.IO) { runCatching { store.open(id) }.getOrNull()?.also { Native.prepareKit(it.kit) } }
         if (p == null) message = Message(R.string.err_open) else enter(p)
     }
     private fun enter(p: Project) {
@@ -119,6 +119,7 @@ class StudioViewModel(private val app: Application) : AndroidViewModel(app) {
         project = p; selectedTrack = p.tracks.firstOrNull()?.id ?: 0; selectedClip = null; patternIndex = 0; looping = false; position = 0
         engine.push(p); Native.setLoop(h, false, 0, 0); Native.seek(h, 0); p.audioFiles.forEach(::loadPeaks)
         openDevice(monitor)
+        viewModelScope.launch(Dispatchers.Default) { STYLES.forEach { Native.prepareKit(it.kit) } }   // switching style later is instant
     }
     fun closeProject() {
         stop(); setMonitoring(false); stopPreview(); val p = project ?: return

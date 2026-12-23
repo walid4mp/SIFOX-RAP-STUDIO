@@ -61,6 +61,8 @@ object Native {
     external fun alignToGrid(path: String, offset: Long, len: Long, start: Long, bpm: Float): Long
     external fun timeStretch(path: String, offset: Long, len: Long, speed: Double, out: String): Boolean
     external fun convertPcm(raw: String, rate: Int, channels: Int, isFloat: Boolean, out: String): Boolean
+    /** Synthesises the drums of [kit] so that later calls find them ready. Slow the first time. */
+    external fun prepareKit(kit: Int)
     external fun renderDrumFile(kit: Int, pad: Int, out: String): Boolean
     external fun renderMix(h: Long, from: Long, to: Long, path: String?, format: Int, kbps: Int, title: String, artist: String): FloatArray?
     external fun renderProgress(h: Long): Float
